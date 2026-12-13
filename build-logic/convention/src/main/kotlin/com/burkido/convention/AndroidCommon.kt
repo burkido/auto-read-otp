@@ -8,7 +8,9 @@ internal fun Project.configureAndroidCommon(extension: CommonExtension) {
     pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
     configureDetekt()
 
-    extension.compileSdk = Configs.COMPILE_SDK
+    extension.compileSdk {
+        version = release(Configs.COMPILE_SDK) { minorApiLevel = Configs.COMPILE_SDK_MINOR }
+    }
     extension.defaultConfig.minSdk = Configs.MIN_SDK
 
     extension.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
